@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jabali Farm Ltd – Fresh Food. Real Impact.</title>
+<meta name="description" content="Jabali Farm Ltd produces broilers, fish, and crops in Kilifi, Kenya while funding education through a transparent quarterly Education Fund.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #1a4d2e;
+  --leaf: #2d7a4f;
+  --lime: #7db83a;
+  --gold: #e8a020;
+  --cream: #faf7f0;
+  --sand: #f0ead8;
+  --bark: #3d2b1f;
+  --white: #ffffff;
+  --text: #1c1c1c;
+  --muted: #6b6b5a;
+  --border: rgba(45,122,79,0.15);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--white); overflow-x: hidden; }
+
+/* ─── NAV ─── */
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(26,77,46,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.nav-inner {
+  max-width: 1140px; margin: auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-icon {
+  width: 36px; height: 36px; background: var(--gold); border-radius: 8px;
+  display: grid; place-items: center; font-size: 18px;
+}
+.logo-text { font-family: 'Playfair Display', serif; font-weight: 700; color: #fff; font-size: 1.1rem; letter-spacing: .02em; }
+.logo-text span { color: var(--gold); }
+nav { display: flex; gap: 4px; }
+nav a {
+  color: rgba(255,255,255,0.78); text-decoration: none; font-size: 0.88rem;
+  font-weight: 500; padding: 7px 13px; border-radius: 7px;
+  transition: all .2s;
+}
+nav a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.nav-cta {
+  background: var(--gold) !important; color: var(--bark) !important;
+  font-weight: 600 !important;
+}
+.nav-cta:hover { background: #d4911c !important; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 4px; }
+.hamburger span { width: 22px; height: 2px; background: #fff; border-radius: 2px; transition: .3s; }
+
+/* ─── HERO ─── */
+.hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #0d2e18 0%, #1a4d2e 40%, #2d5e20 100%);
+  color: #fff; min-height: 92vh;
+  display: flex; align-items: center;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+  opacity: 0.18;
+}
+.hero-grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity: 0.4; pointer-events: none;
+}
+.hero-deco {
+  position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+  width: 520px; height: 520px; border-radius: 50%;
+  border: 1.5px solid rgba(125,184,58,0.2);
+  pointer-events: none;
+}
+.hero-deco::before {
+  content: ''; position: absolute; inset: 40px; border-radius: 50%;
+  border: 1.5px solid rgba(232,160,32,0.15);
+}
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: 1140px; margin: auto; padding: 80px 24px;
+  display: grid; grid-template-columns: 1fr 380px; gap: 60px; align-items: center;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(125,184,58,0.18); border: 1px solid rgba(125,184,58,0.3);
+  color: #a8e063; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
+}
+.hero-tag::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 900; line-height: 1.12;
+  margin-bottom: 22px;
+}
+.hero h1 em { color: var(--gold); font-style: normal; }
+.hero-sub { font-size: 1.1rem; color: rgba(255,255,255,0.75); line-height: 1.7; max-width: 500px; margin-bottom: 36px; }
+.hero-sub strong { color: #fff; }
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: var(--bark);
+  padding: 14px 26px; border-radius: 10px;
+  font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  transition: all .2s; border: 2px solid transparent;
+}
+.btn-primary:hover { background: #d4911c; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: #fff;
+  padding: 14px 26px; border-radius: 10px;
+  font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  border: 2px solid rgba(255,255,255,0.3);
+  transition: all .2s;
+}
+.btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+.hero-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 20px; padding: 28px;
+  backdrop-filter: blur(8px);
+}
+.hero-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 18px; color: rgba(255,255,255,0.9); }
+.fund-bar { margin-bottom: 14px; }
+.fund-label { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 6px; color: rgba(255,255,255,0.7); }
+.fund-track { height: 8px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+.fund-fill { height: 100%; background: linear-gradient(90deg, var(--lime), var(--gold)); border-radius: 999px; }
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.h-stat { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 14px; text-align: center; }
+.h-stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold); }
+.h-stat-lbl { font-size: 0.75rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+/* ─── SHARED ─── */
+.wrap { max-width: 1140px; margin: auto; padding: 0 24px; }
+.sec { padding: 90px 0; }
+.sec-alt { background: var(--cream); }
+.sec-tag {
+  display: inline-block; background: #e8f5e0; color: var(--leaf);
+  font-size: 0.75rem; font-weight: 600; letter-spacing: .08em;
+  text-transform: uppercase; padding: 5px 12px; border-radius: 999px;
+  margin-bottom: 14px;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+  color: var(--forest);
+}
+.sec-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.7; max-width: 580px; }
+.sec-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+.sec-head .sec-sub { margin: 0 auto; }
+
+/* ─── ABOUT ─── */
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+}
+.about-visual { position: relative; }
+.about-img-wrap {
+  border-radius: 24px; overflow: hidden;
+  aspect-ratio: 4/3;
+  background: url('https://images.unsplash.com/photo-1606787366850-de6330128bfc?q=80&w=900&auto=format&fit=crop') center/cover no-repeat;
+}
+.about-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--gold); color: var(--bark);
+  border-radius: 16px; padding: 18px 22px; text-align: center;
+  font-weight: 700; box-shadow: 0 12px 32px rgba(232,160,32,0.35);
+}
+.about-badge-num { font-family: 'Playfair Display', serif; font-size: 2rem; display: block; }
+.about-badge-txt { font-size: 0.78rem; margin-top: 2px; }
+.about-list { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.about-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  font-size: 0.95rem; color: var(--muted);
+}
+.about-list li::before {
+  content: '✓'; width: 22px; height: 22px; border-radius: 50%;
+  background: #e8f5e0; color: var(--leaf);
+  display: grid; place-items: center; font-size: 11px;
+  flex-shrink: 0; margin-top: 1px; font-weight: 700;
+}
+
+/* ─── PRODUCTS ─── */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+.product-card {
+  border-radius: 18px; overflow: hidden;
+  border: 1px solid var(--border); background: #fff;
+  transition: all .25s; cursor: pointer;
+}
+.product-card:hover { transform: translateY(-5px); box-shadow: 0 20px 44px rgba(26,77,46,0.12); }
+.product-img { height: 160px; overflow: hidden; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.product-card:hover .product-img img { transform: scale(1.06); }
+.product-body { padding: 16px; }
+.product-badge {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  padding: 3px 9px; border-radius: 999px; margin-bottom: 8px;
+  letter-spacing: .04em;
+}
+.badge-poultry { background: #fff3e0; color: #e65100; }
+.badge-fish { background: #e3f2fd; color: #0d47a1; }
+.badge-crop { background: #f1f8e9; color: #33691e; }
+.product-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; color: var(--forest); }
+.product-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+
+/* ─── IMPACT ─── */
+.impact-wrap {
+  background: linear-gradient(135deg, var(--forest) 0%, #0d2e18 100%);
+  border-radius: 28px; padding: 60px; color: #fff; overflow: hidden; position: relative;
+}
+.impact-wrap::before {
+  content: ''; position: absolute; right: -60px; top: -60px;
+  width: 320px; height: 320px; border-radius: 50%;
+  border: 2px solid rgba(125,184,58,0.15);
+}
+.impact-inner {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+}
+.impact-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 36px; }
+.impact-kpi {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 14px; padding: 20px;
+}
+.impact-kpi-num {
+  font-family: 'Playfair Display', serif; font-size: 2rem;
+  font-weight: 700; color: var(--gold);
+}
+.impact-kpi-lbl { font-size: 0.82rem; color: rgba(255,255,255,0.65); margin-top: 4px; }
+.impact-right { padding-top: 8px; }
+.timeline { list-style: none; }
+.timeline li {
+  position: relative; padding: 0 0 28px 28px;
+  font-size: 0.9rem; color: rgba(255,255,255,0.75); line-height: 1.5;
+}
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before {
+  content: ''; position: absolute; left: 0; top: 6px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--gold);
+}
+.timeline li::after {
+  content: ''; position: absolute; left: 4px; top: 18px;
+  width: 2px; bottom: 0; background: rgba(255,255,255,0.12);
+}
+.timeline li:last-child::after { display: none; }
+.timeline li strong { color: #fff; }
+.donate-box {
+  margin-top: 28px; background: rgba(232,160,32,0.12);
+  border: 1px solid rgba(232,160,32,0.3);
+  border-radius: 14px; padding: 22px;
+}
+.donate-box h4 { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+.donate-box p { font-size: 0.88rem; color: rgba(255,255,255,0.72); line-height: 1.6; margin-bottom: 14px; }
+
+/* ─── BLOG ─── */
+.blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+.blog-card {
+  border-radius: 18px; border: 1px solid var(--border); background: #fff;
+  overflow: hidden; transition: all .25s;
+}
+.blog-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(26,77,46,0.1); }
+.blog-img {
+  height: 180px;
+  background: var(--sand);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem;
+}
+.blog-body { padding: 20px; }
+.blog-tag {
+  display: inline-block; font-size: 0.72rem; font-weight: 600;
+  background: #e8f5e0; color: var(--leaf); padding: 3px 9px;
+  border-radius: 999px; margin-bottom: 10px; letter-spacing: .04em;
+}
+.blog-title { font-weight: 600; font-size: 0.95rem; color: var(--forest); margin-bottom: 6px; line-height: 1.4; }
+.blog-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+.ebook-banner {
+  margin-top: 48px; background: var(--forest);
+  border-radius: 20px; padding: 36px 40px;
+  display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+  color: #fff;
+}
+.ebook-left h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 8px; }
+.ebook-left p { font-size: 0.92rem; color: rgba(255,255,255,0.72); max-width: 480px; line-height: 1.6; }
+.ebook-price {
+  text-align: center; flex-shrink: 0;
+  background: rgba(255,255,255,0.08); border-radius: 14px; padding: 16px 24px;
+}
+.ebook-price .price { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+.ebook-price small { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-bottom: 10px; }
+
+/* ─── INVESTOR ─── */
+.investor-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.inv-card {
+  border: 1px solid var(--border); border-radius: 18px; padding: 28px;
+  background: #fff; position: relative; overflow: hidden;
+}
+.inv-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 4px; background: linear-gradient(90deg, var(--leaf), var(--lime));
+}
+.inv-icon { font-size: 28px; margin-bottom: 14px; }
+.inv-title { font-weight: 600; font-size: 1rem; color: var(--forest); margin-bottom: 8px; }
+.inv-desc { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+.inv-cta-box {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 18px; padding: 32px; text-align: center; margin-top: 40px;
+}
+.inv-cta-box p { color: var(--muted); font-size: 0.93rem; margin-bottom: 20px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+/* ─── CONTACT ─── */
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+}
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.contact-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 18px; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--cream);
+}
+.contact-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: var(--forest); color: #fff;
+  display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+}
+.contact-item h4 { font-size: 0.82rem; color: var(--muted); margin-bottom: 2px; font-weight: 500; }
+.contact-item p { font-size: 0.95rem; font-weight: 600; color: var(--forest); }
+.contact-form { display: flex; flex-direction: column; gap: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.83rem; font-weight: 600; color: var(--forest); }
+.form-group input, .form-group textarea, .form-group select {
+  padding: 11px 14px; border: 1.5px solid #ddd; border-radius: 10px;
+  font-family: inherit; font-size: 0.92rem; color: var(--text);
+  transition: border-color .2s; background: #fff;
+  resize: vertical;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  outline: none; border-color: var(--leaf);
+}
+
+/* ─── CTA BANNER ─── */
+.cta-banner {
+  background: linear-gradient(135deg, var(--gold) 0%, #f5b730 100%);
+  color: var(--bark); text-align: center; padding: 72px 24px;
+}
+.cta-banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  font-weight: 900; margin-bottom: 14px;
+}
+.cta-banner p { font-size: 1.05rem; max-width: 520px; margin: 0 auto 32px; opacity: 0.8; line-height: 1.6; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--bark); color: rgba(255,255,255,0.65);
+  padding: 48px 0 28px;
+}
+.footer-inner {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px;
+  max-width: 1140px; margin: auto; padding: 0 24px;
+}
+.footer-brand p { font-size: 0.88rem; line-height: 1.7; margin-top: 12px; max-width: 300px; }
+.footer-col h4 { color: #fff; font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.87rem; transition: color .2s; }
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  margin-top: 40px; padding-top: 20px;
+  text-align: center; font-size: 0.82rem;
+}
+.footer-bottom span { color: var(--gold); }
+
+/* ─── WHATSAPP BUBBLE ─── */
+.wa-bubble {
+  position: fixed; bottom: 22px; right: 22px; z-index: 200;
+  display: flex; align-items: center; gap: 10px;
+  background: #25D366; color: #fff;
+  padding: 13px 20px; border-radius: 50px;
+  text-decoration: none; font-weight: 600; font-size: 0.88rem;
+  box-shadow: 0 8px 28px rgba(37,211,102,0.4);
+  transition: transform .2s;
+}
+.wa-bubble:hover { transform: scale(1.04); }
+.wa-icon { font-size: 20px; }
+
+/* ─── ANIMATIONS ─── */
+.fade-up { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: .1s; }
+.delay-2 { transition-delay: .2s; }
+.delay-3 { transition-delay: .3s; }
+.delay-4 { transition-delay: .4s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .about-grid, .contact-wrap, .impact-inner, .footer-inner { grid-template-columns: 1fr; }
+  .about-badge { right: 10px; bottom: 10px; }
+  .impact-wrap { padding: 36px 24px; }
+  nav { display: none; }
+  .hamburger { display: flex; }
+}
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; }
+  .btn-primary, .btn-outline { text-align: center; justify-content: center; }
+  .ebook-banner { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">🌿</div>
+      <span class="logo-text">Jabali <span>Farm</span></span>
+    </a>
+    <nav id="main-nav">
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#impact">Impact</a>
+      <a href="#blog">Blog</a>
+      <a href="#investor">Invest</a>
+      <a href="#contact" class="nav-cta">Order Now</a>
+    </nav>
+    <div class="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-tag">Kilifi, Kenya · Est. 2024</div>
+      <h1>Every Bite<br><em>Educates</em><br>a Child.</h1>
+      <p class="hero-sub">
+        Jabali Farm delivers <strong>fresh broilers, tilapia, catfish, and crops</strong> straight from our Kilifi farm. A portion of every sale funds our <strong>quarterly Education Fund</strong> — real impact, transparently reported.
+      </p>
+      <div class="hero-btns">
+        <a href="https://wa.me/254700000000" class="btn-primary">
+          <span>💬</span> Order on WhatsApp
+        </a>
+        <a href="#impact" class="btn-outline">See Our Impact ↓</a>
+      </div>
+    </div>
+
+    <div class="hero-card fade-up">
+      <h3>📊 Education Fund — Q2 2026</h3>
+      <div class="fund-bar">
+        <div class="fund-label"><span>School Fees Support</span><span>62%</span></div>
+        <div class="fund-track"><div class="fund-fill" style="width:62%"></div></div>
+      </div>
+      <div class="fund-bar">
+        <div class="fund-label"><span>Books & Materials</span><span>25%</span></div>
+        <div class="fund-track"><div class="fund-fill" style="width:25%"></div></div>
+      </div>
+      <div class="fund-bar">
+        <div class="fund-label"><span>Reserve for Q3</span><span>13%</span></div>
+        <div class="fund-track"><div class="fund-fill" style="width:13%"></div></div>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat">
+          <div class="h-stat-num">12</div>
+          <div class="h-stat-lbl">Kids supported</div>
+        </div>
+        <div class="h-stat">
+          <div class="h-stat-num">4×</div>
+          <div class="h-stat-lbl">Yearly reports</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="about-img-wrap"></div>
+        <div class="about-badge">
+          <span class="about-badge-num">100%</span>
+          <span class="about-badge-txt">Transparent Fund</span>
+        </div>
+      </div>
+      <div class="fade-up delay-1">
+        <span class="sec-tag">Our Story</span>
+        <h2 class="sec-title">A Farm Built for<br>More Than Profit</h2>
+        <p class="sec-sub">Jabali Farm is a modern agribusiness in Tezo, Kilifi County. We raise broilers, grow fish, and cultivate crops — and we've built a direct pipeline from our revenue to a local education fund.</p>
+        <ul class="about-list">
+          <li>Hygienic, naturally raised broilers ready every 6 weeks</li>
+          <li>Tilapia &amp; catfish farmed in clean, monitored ponds</li>
+          <li>Capsicum and green maize grown without harmful chemicals</li>
+          <li>Quarterly Education Fund reports published openly</li>
+          <li>Direct WhatsApp ordering — farm to table, fast</li>
+          <li>Digital revenue (blog + eBook) reinvested into the mission</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUCTS ── -->
+<section class="sec sec-alt" id="products">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="sec-tag">What We Grow</span>
+      <h2 class="sec-title">Fresh From Our Farm,<br>Straight to Your Table</h2>
+      <p class="sec-sub">Order directly on WhatsApp. We deliver fresh — no middlemen, no cold-store compromise.</p>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card fade-up">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?q=80&w=600&auto=format&fit=crop" alt="Broiler Chicken">
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-poultry">Poultry</span>
+          <div class="product-name">Broiler Chicken</div>
+          <div class="product-desc">Hygienic, tender, and raised on quality feed. Ready every 6 weeks.</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up delay-1">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1559737558-2f5a35f4523b?q=80&w=600&auto=format&fit=crop" alt="Tilapia">
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-fish">Aquaculture</span>
+          <div class="product-name">Tilapia</div>
+          <div class="product-desc">Clean, naturally raised fish from monitored freshwater ponds.</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up delay-2">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1612257999136-d19b91c8ac1a?q=80&w=600&auto=format&fit=crop" alt="Catfish">
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-fish">Aquaculture</span>
+          <div class="product-name">Catfish</div>
+          <div class="product-desc">High-protein, reliable supply. Great for both retail and wholesale.</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up delay-3">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1506806732259-39c2d0268443?q=80&w=600&auto=format&fit=crop" alt="Capsicum">
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-crop">Crops</span>
+          <div class="product-name">Capsicum</div>
+          <div class="product-desc">Fresh pili pili hoho. Grown without harmful chemicals, full flavour.</div>
+        </div>
+      </div>
+
+      <div class="product-card fade-up delay-4">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1601593768799-76d32a5adde7?q=80&w=600&auto=format&fit=crop" alt="Green Maize">
+        </div>
+        <div class="product-body">
+          <span class="product-badge badge-crop">Crops</span>
+          <div class="product-name">Green Maize</div>
+          <div class="product-desc">Locally grown, harvested at peak freshness. Seasonal availability.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IMPACT ── -->
+<section class="sec" id="impact">
+  <div class="wrap">
+    <div class="impact-wrap fade-up">
+      <div class="impact-inner">
+        <div>
+          <span class="sec-tag" style="background:rgba(125,184,58,0.2);color:#a8e063;">Education Fund</span>
+          <h2 class="sec-title" style="color:#fff;margin-top:10px;">Buy Food.<br>Change a Life.</h2>
+          <p style="color:rgba(255,255,255,0.72);font-size:1rem;line-height:1.7;margin:16px 0;">
+            When you buy from us, you're not just feeding your family — <strong style="color:#fff;">you're helping educate a child in Kilifi.</strong> A percentage of every sale goes directly into our Education Fund, distributed and reported every quarter.
+          </p>
+          <div class="impact-kpis">
+            <div class="impact-kpi">
+              <div class="impact-kpi-num">Q4</div>
+              <div class="impact-kpi-lbl">Quarterly distributions</div>
+            </div>
+            <div class="impact-kpi">
+              <div class="impact-kpi-num">100%</div>
+              <div class="impact-kpi-lbl">Transparent reporting</div>
+            </div>
+            <div class="impact-kpi">
+              <div class="impact-kpi-num">Local</div>
+              <div class="impact-kpi-lbl">Kilifi schools targeted</div>
+            </div>
+            <div class="impact-kpi">
+              <div class="impact-kpi-num">Open</div>
+              <div class="impact-kpi-lbl">Donations welcome</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="impact-right">
+          <h3 style="color:#fff;font-size:1rem;margin-bottom:20px;font-weight:600;">How it works</h3>
+          <ul class="timeline">
+            <li><strong>You buy fresh food</strong> from Jabali Farm — broilers, fish, or produce.</li>
+            <li><strong>A percentage is ring-fenced</strong> automatically into the Education Fund account.</li>
+            <li><strong>Every quarter</strong>, the fund is allocated to school fees, books, and materials for identified needy students in Kilifi.</li>
+            <li><strong>A full report</strong> is published on this website with names, amounts, and receipts (with guardian consent).</li>
+          </ul>
+          <div class="donate-box">
+            <h4>Want to contribute directly?</h4>
+            <p>You can donate to the Education Fund even without buying food. Every contribution is acknowledged and included in the quarterly report.</p>
+            <a href="#contact" class="btn-primary" style="font-size:0.88rem;padding:11px 20px;">Donate to the Fund →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BLOG ── -->
+<section class="sec sec-alt" id="blog">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="sec-tag">Knowledge Hub</span>
+      <h2 class="sec-title">Farming Guides & Resources</h2>
+      <p class="sec-sub">Practical articles for Kenyan farmers and agribusiness investors. AdSense-supported — every page view helps fund operations.</p>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card fade-up">
+        <div class="blog-img">🐔</div>
+        <div class="blog-body">
+          <span class="blog-tag">Poultry</span>
+          <div class="blog-title">How to Start Broiler Farming in Kenya (2026 Guide)</div>
+          <div class="blog-desc">From chick sourcing to market — a complete step-by-step guide for Kenyan farmers starting with KSh 30,000.</div>
+        </div>
+      </div>
+
+      <div class="blog-card fade-up delay-1">
+        <div class="blog-img">🐟</div>
+        <div class="blog-body">
+          <span class="blog-tag">Aquaculture</span>
+          <div class="blog-title">Tilapia &amp; Catfish Farming: Feeding, Ponds &amp; Profit</div>
+          <div class="blog-desc">Everything you need to raise tilapia and catfish profitably in Kenya's warm climate.</div>
+        </div>
+      </div>
+
+      <div class="blog-card fade-up delay-2">
+        <div class="blog-img">🌱</div>
+        <div class="blog-body">
+          <span class="blog-tag">Organic</span>
+          <div class="blog-title">Building a Profitable Organic Farm System in Kenya</div>
+          <div class="blog-desc">How to combine poultry, fish, and crops into one integrated, low-waste farm that earns year-round.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ebook-banner fade-up">
+      <div class="ebook-left">
+        <h3>📗 Coming Soon: The Jabali Organic Farming eBook</h3>
+        <p>Our complete farm-to-profit system in one practical guide. Early buyers get a lower price — and 10% of every sale goes straight to the Education Fund.</p>
+      </div>
+      <div class="ebook-price">
+        <small>Early-bird price</small>
+        <div class="price">KSh 999</div>
+        <a href="#contact" class="btn-primary" style="font-size:0.85rem;padding:10px 18px;">Notify Me →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── INVESTOR ── -->
+<section class="sec" id="investor">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="sec-tag">Investment Opportunity</span>
+      <h2 class="sec-title">A Triple-Revenue Model<br>at an Early Stage</h2>
+      <p class="sec-sub">Jabali Farm is positioned as a hybrid agribusiness + social impact + digital platform. We are seeking early-stage support to scale production, distribution, and digital systems.</p>
+    </div>
+
+    <div class="investor-grid">
+      <div class="inv-card fade-up">
+        <div class="inv-icon">🐔</div>
+        <div class="inv-title">Core Food Business</div>
+        <div class="inv-desc">Broiler, tilapia, catfish, capsicum and maize production serving local households, restaurants, and markets in Kilifi and Mombasa.</div>
+      </div>
+      <div class="inv-card fade-up delay-1">
+        <div class="inv-icon">🎓</div>
+        <div class="inv-title">Social Impact Model</div>
+        <div class="inv-desc">Quarterly Education Fund creates a compelling brand story, donor pipeline, and media coverage that drives organic growth.</div>
+      </div>
+      <div class="inv-card fade-up delay-2">
+        <div class="inv-icon">💻</div>
+        <div class="inv-title">Digital Revenue</div>
+        <div class="inv-desc">SEO blog driving AdSense revenue. Organic Farming eBook as a scalable digital product. Low marginal cost, high potential reach.</div>
+      </div>
+      <div class="inv-card fade-up delay-3">
+        <div class="inv-icon">📈</div>
+        <div class="inv-title">Growth Trajectory</div>
+        <div class="inv-desc">Phase 1: Establish production &amp; digital presence. Phase 2: Scale with investor capital. Phase 3: Franchise-ready farm model.</div>
+      </div>
+    </div>
+
+    <div class="inv-cta-box fade-up">
+      <h3 class="sec-title" style="font-size:1.6rem;margin-bottom:10px;">Interested in backing Jabali Farm?</h3>
+      <p>We're open to impact investors, agribusiness angels, and CSR partnerships. Get in touch to receive our full pitch deck.</p>
+      <a href="#contact" class="btn-primary">Request the Pitch Deck →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA BANNER ── -->
+<section class="cta-banner">
+  <h2>Order Today. Make Impact.</h2>
+  <p>Fresh food delivered from our Kilifi farm — every purchase funds a child's education.</p>
+  <a href="https://wa.me/254700000000" class="btn-primary" style="font-size:1rem;padding:15px 32px;background:var(--bark);color:#fff;">
+    💬 WhatsApp Us to Order
+  </a>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="sec sec-alt" id="contact">
+  <div class="wrap">
+    <div class="sec-head fade-up">
+      <span class="sec-tag">Get in Touch</span>
+      <h2 class="sec-title">Order, Partner, or Donate</h2>
+      <p class="sec-sub">Whether you want fresh food, want to invest, or want to support the Education Fund — we'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-wrap fade-up">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Location</h4>
+            <p>Tezo, Kilifi County, Kenya</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <p>+254 700 000 000</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>info@jabalifarm.co.ke</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Order Hours</h4>
+            <p>Mon – Sat, 7am – 6pm</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Jane Mwangi" required>
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp</label>
+              <input type="tel" placeholder="+254 700 000 000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>I'm interested in…</label>
+            <select>
+              <option>Ordering fresh food</option>
+              <option>Donating to the Education Fund</option>
+              <option>Investment / Partnership</option>
+              <option>eBook notification</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" placeholder="Tell us what you need or how you'd like to partner…"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="border:none;cursor:pointer;font-size:0.95rem;">
+            Send Message →
+          </button>
+          <p id="form-msg" style="display:none;font-size:0.88rem;color:var(--leaf);margin-top:4px;">✓ Message sent! We'll reply shortly.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="logo" style="margin-bottom:4px;display:inline-flex;">
+        <div class="logo-icon" style="width:32px;height:32px;font-size:15px;">🌿</div>
+        <span class="logo-text" style="font-size:1rem;">Jabali <span>Farm</span></span>
+      </a>
+      <p>Fresh food from Kilifi, Kenya. Every purchase supports a child's education through our transparent quarterly Education Fund.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Products</a></li>
+        <li><a href="#impact">Education Fund</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#investor">Investors</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="https://wa.me/254700000000">WhatsApp Order</a></li>
+        <li><a href="mailto:info@jabalifarm.co.ke">info@jabalifarm.co.ke</a></li>
+        <li><a href="#contact">Send a Message</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Jabali Farm Ltd — <span>Fresh Food. Real Impact.</span> · Tezo, Kilifi, Kenya</p>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP ── -->
+<a href="https://wa.me/254700000000" class="wa-bubble" target="_blank">
+  <span class="wa-icon">💬</span> Order on WhatsApp
+</a>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Mobile nav
+function toggleNav() {
+  const nav = document.getElementById('main-nav');
+  nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+  nav.style.flexDirection = 'column';
+  nav.style.position = 'absolute';
+  nav.style.top = '64px';
+  nav.style.left = '0';
+  nav.style.right = '0';
+  nav.style.background = 'var(--forest)';
+  nav.style.padding = '16px 24px 20px';
+  nav.style.gap = '4px';
+}
+
+// Form
+function handleForm(e) {
+  e.preventDefault();
+  const msg = document.getElementById('form-msg');
+  msg.style.display = 'block';
+  e.target.reset();
+  setTimeout(() => msg.style.display = 'none', 5000);
+}
+</script>
+</body>
+</html>
